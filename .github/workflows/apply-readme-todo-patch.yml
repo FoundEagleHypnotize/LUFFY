@@ -1,13 +1,15 @@
 name: Apply README TODO patch
 
 on:
-  workflow_dispatch:
+  push:
+    branches: [dev]
 
 permissions:
   contents: write
 
 jobs:
   apply-readme-todo-patch:
+    if: contains(github.event.head_commit.message, 'trigger-readme-patch-workflow')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -23,6 +25,6 @@ jobs:
           git checkout 7463fefd0f55ae2ba0b919e06527588022893495 -- README.md
           git apply update-readme-todo.patch
           git add README.md
-          git rm -f update-readme-todo.patch .github/workflows/apply-readme-todo-patch.yml
+          git rm -f update-readme-todo.patch .github/workflows/apply-readme-todo-patch.yml .path-resolution-test.txt
           git commit -m "docs: apply TODO list update"
           git push origin dev
